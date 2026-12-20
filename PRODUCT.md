@@ -30,8 +30,8 @@ What a typical EE student's portfolio can't truthfully claim, all backed by cont
 ## Operating Context
 
 - Visitors reach the site from resumes, job applications and LinkedIn. Many recruiters view it on a phone.
-- One general resume PDF. Currently the EE resume (`public/files/Maxwell Tsai Resume A Fall '26.pdf`); the Robotics resume is no longer offered on the site.
-- Pages: Home, About, Experience, Projects (Hardware and Software), one page per project, and Contact.
+- One resume PDF, the only resume in `public/files/`, linked from `siteConfig.links.resume` in `lib/constants.ts`.
+- Pages: one scrolling home page (About, Experience, Projects, Skills, Leadership, Contact), plus one page per project. `/about`, `/experience`, `/projects` and `/contact` only redirect to their home-page sections and are not indexed.
 - Contact goes through Formspree when a form ID is set, and otherwise falls back to a mailto link.
 
 ## Capabilities and Constraints
@@ -53,7 +53,7 @@ What a typical EE student's portfolio can't truthfully claim, all backed by cont
 - Ten projects in `lib/projects.ts`: BusBot, Laundry Folder, Bedside Beacon, Meeting Timer, Room Temperature Monitor (hardware); Grid congestion (DC OPF), Whack-a-Mole (FPGA), Tetris for Android, Truss Design in MATLAB, Predicting MBTA Bus Ridership (software).
 - Photos and diagrams in `public/images`, demo videos in `public/videos` (BusBot integration, Meeting Timer, Tetris, Whack-a-Mole), and reports and resumes in `public/files`.
 - Roles: two Intel internships (Analog Product Development & Test, 2025; Data Science and Analytics, 2026), BU Teaching Assistant (Logic Design), BU Grader (Electric Energy Systems), and Undergraduate Research Assistant (SemeterLab).
-- Headshots: `public/images/headshot.jpg` and `public/images/headshot-square.jpg`.
+- Headshot: `public/images/headshot-portrait.jpg`.
 - There are no testimonials, references, awards or press on hand. Don't invent any.
 
 ## Product Principles

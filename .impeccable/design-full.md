@@ -127,7 +127,7 @@ Density is low and the column is narrow. Hierarchy comes from size and weight in
 Motion is small and optional: content below the fold fades up once, a thumbnail photo eases in by 3% on hover, and all of it switches off under reduced motion.
 
 **Key Characteristics:**
-- Near-black neutral ground with warm bone text; one copper accent for action.
+- Warm near-black ground with warm bone text; one copper accent for action and measured results.
 - One family (Schibsted Grotesk), hierarchy by size, weight 600 and tight tracking.
 - Hairline rules, not cards, separate sections and rows.
 - Build photographs are the only imagery; tools appear as monochrome single-path icons in the text colour.

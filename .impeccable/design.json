@@ -312,7 +312,7 @@
     "northStar": "The Bench Log",
     "overview": "A single dark page read top to bottom like a well-kept lab notebook: name and intent first, then short ruled rows of experience, then each build shown as its own photograph with one line beneath it. The ground is a warm near-black, the text BusBot's cream, and there is exactly one colour with a job: BusBot's amber, which appears where the reader can click, focus or act. Everything else is type, hairline rules and the builds' own photos.\n\nDensity is low and the column is narrow. Hierarchy comes from size and weight inside one grotesk family, not from boxes, colour fields or ornament. The home page has no cards, no stat bands, no illustration and no 3D; structure is carried by 1px rules between sections and between rows. Project pages carry the same voice into report form, numbering figures and tables down the page and reserving bordered panels for data.\n\nMotion is small and optional: content below the fold fades up once, a thumbnail photo eases in by 3% on hover, and all of it switches off under reduced motion.",
     "keyCharacteristics": [
-      "Near-black neutral ground with warm bone text; one copper accent for action.",
+      "Warm near-black ground with warm bone text; one copper accent for action and measured results.",
       "One family (Schibsted Grotesk), hierarchy by size, weight 600 and tight tracking.",
       "Hairline rules, not cards, separate sections and rows.",
       "Build photographs are the only imagery; tools appear as monochrome single-path icons in the text colour.",

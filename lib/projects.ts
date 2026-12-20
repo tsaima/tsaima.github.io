@@ -64,10 +64,10 @@ const busbot: Project = {
 	image: '/images/BusBot_FrontView.jpg',
 	tags: ['ESP32-S3', 'C', 'ESP-IDF', 'KiCad', 'Git', 'I2C', 'System integration', 'Power budgeting'],
 	facts: [
-		['My role', 'Sensor integration lead: ultrasonic sensors, battery monitor, wheel encoders. Team lead for the first two months, running weekly faculty design reviews.'],
+		['My role', 'Sensor integration lead: obstacle detection, battery monitor, wheel encoders. Team lead for the first two months. I keep the team\'s requirements and design sheets.'],
 		['Team', '6 (2 electrical, 2 computer, 2 mechanical engineers)'],
 		['Skills used', 'C, ESP-IDF, ESP32-S3, KiCad, Git, I2C, PWM motor control, system integration, test planning, power budgeting'],
-		['Status', 'Driving base runs on battery and stops for obstacles. Circuit board next.'],
+		['Status', 'Fall build passed all 9 integration checks (November 2026). Spring: connect LiDAR navigation to the motors.'],
 	],
 	hero: {
 		type: 'figure',
@@ -86,22 +86,33 @@ const busbot: Project = {
 				{
 					type: 'figure',
 					figure: {
-						src: '/images/BusBot_SystemIntegration_Diagram.png',
-						alt: 'Hand-drawn system integration diagram: battery, rocker switch, 20 A fuse and voltage/current monitor feeding a 12 to 5 V buck for the ESP32, a 12 to 19 V boost for the Jetson, the LiDAR and two motor drivers; the ESP32 reads the ultrasonic sensor and both encoders and talks to the Jetson over UART',
-						caption: 'My integration diagram. Red: 12 V power. Orange: ESP32 3.3 V. Blue: ESP32 data. Purple: Jetson data.',
+						src: '/images/BusBot_System_Diagram.png',
+						alt: 'Hand-drawn full system block diagram: 12 V 18 Ah SLA battery, E-stop, 20 A fuse and voltage/current monitor feeding a 12 to 19 V boost and 3 A fuse for the Jetson, a 2 A fuse for the LiDAR, a 15 A fuse for the MDD20A motor driver, and a 2 A fuse and 12 to 5 V buck for the ESP32. The ESP32 reads four ultrasonic sensors, two load cell amplifiers with eight load cells, both motor encoders and the front panel, and talks to the Jetson over UART. The Jetson connects to the LiDAR over Ethernet, the depth camera over USB, and the QR server over Wi-Fi.',
+						caption: 'My block diagram of the final design. Red: 12 V power. Orange: ESP32 3.3 V. Blue: ESP32 data. Purple: Jetson data. Dashed boxes are new since the integration test.',
 					},
 				},
 			],
 		},
 		{
 			id: 'integration',
-			title: 'Integration and floor test',
+			title: 'Integration',
 			blocks: [
 				{
 					type: 'video',
-					src: '/videos/BusBot_SystemIntegration.mp4',
-					label: 'Video of the BusBot base driving toward a box and stopping',
-					caption: 'Floor test on battery: it stopped 0.2 m from the box, and the encoder distance was within 4 cm of a tape measurement.',
+					src: '/videos/BusBot_Promo.mp4',
+					label: 'BusBot team promo video: a diner scans a QR code, BusBot drives to the table, the diner loads the dish rack, and a button sends it back to the kitchen',
+					caption: 'Team promo video, December 2026: scan a QR code, load the dish rack, send it back to the kitchen.',
+				},
+				{
+					type: 'table',
+					caption: 'Integration test, November 17, 2026. All 9 checks passed; four are shown.',
+					head: ['Check', 'Limit', 'Measured', 'Result'],
+					rows: [
+						['QR command to motion', '5 s max', '0.05 s', 'Pass'],
+						['Left vs. right wheel speed', '5% max', '4%', 'Pass'],
+						['Stop after command', '1 s max', '0.05 s', 'Pass'],
+						['Obstacle stop, no contact', '0.2 m', '0.2 m', 'Pass'],
+					],
 				},
 				{
 					type: 'figures',
@@ -114,17 +125,24 @@ const busbot: Project = {
 		},
 		{
 			id: 'sensors',
-			title: 'Ultrasonic obstacle stop',
+			title: 'Obstacle detection',
 			blocks: [
-				{ type: 'p', text: 'Ultrasonic sensors cover the LiDAR\'s 84° rear blind spot. My firmware (C, ESP-IDF) brakes at 40 cm and resumes past 45 cm.' },
+				{ type: 'p', text: 'Three layers: a depth camera ahead, the LiDAR\'s 276° scan, and four ultrasonic sensors (one front stop, three for the rear blind spot). My ESP32 firmware cuts the motors at 40 cm and restarts past 45 cm, without waiting on the Jetson.' },
+				{
+					type: 'figure',
+					figure: {
+						src: '/images/BusBot_ObstacleDetection_Coverage.png',
+						alt: 'Hand-drawn top view of the robot showing sensor coverage: the LiDAR covers 276° from the center with an 84° blind spot behind the robot, the depth camera covers an 85° cone forward, one ultrasonic sensor faces forward and three cover the rear blind spot, each with a 30° cone',
+						caption: 'My sensor coverage map (not to scale). Red: LiDAR, 276°. Blue: depth camera, 85°. Green: ultrasonic sensors, 30° each. Hatched areas are outside the LiDAR\'s view.',
+					},
+				},
 				{
 					type: 'budget',
-					caption: 'Stop-distance budget: 39.5 cm, so the firmware brakes at 40 cm.',
+					caption: 'Stop-distance budget at 0.5 m/s: from the 40 cm trigger, the robot comes to rest about 21 cm away, as in the November 17 test. Braking is still an estimate.',
 					segments: [
-						{ value: '20 cm', label: 'Required clearance' },
-						{ value: '5 cm', label: 'Reaction: 0.1 s at 0.5 m/s' },
-						{ value: '12.5 cm', label: 'Braking at 1 m/s²' },
-						{ value: '2 cm', label: 'Sensor error' },
+						{ value: '21 cm', label: 'Clearance at rest' },
+						{ value: '6 cm', label: 'Detection delay' },
+						{ value: '13 cm', label: 'Braking (estimate)' },
 					],
 				},
 				{
@@ -175,14 +193,15 @@ const busbot: Project = {
 					right: [
 						{
 							type: 'table',
-							caption: 'My power budget. The 18 Ah test battery gives 2.47 h; the final robot needs 22 Ah or more.',
-							head: ['Branch', 'Loads', 'Power'],
-							numeric: [2],
+							caption: 'My power budget: 2.3 h on the 18 Ah battery, short of the 2.5 h target. A 22 Ah battery gives 2.8 h.',
+							head: ['Load', 'Expected', 'Worst case'],
+							numeric: [1, 2],
 							rows: [
-								['Drive', 'Two gearmotors, plus 20% for turns and starts', '20.9 W'],
-								['Compute', 'Jetson (15 W mode), LiDAR, camera, losses', '21.1 W'],
-								['Control', 'ESP32-S3 and its sensors', '1.7 W'],
-								['**Total**', '3.6 A from the 12 V battery', '**43.7 W**'],
+								['Drive motors (2)', '20.9 W', '27.9 W'],
+								['Jetson and depth camera (19 V boost)', '18.3 W', '30.6 W'],
+								['LiDAR', '6.0 W', '12.0 W'],
+								['ESP32, sensors and logic', '1.7 W', '1.7 W'],
+								['**Total**', '**46.9 W**', '**72.2 W**'],
 							],
 						},
 					],
@@ -200,9 +219,8 @@ const busbot: Project = {
 						['LiDAR blind spot', 'The LiDAR covers 276°, not 360°.', 'Added rear ultrasonic sensing.'],
 						["Motor wouldn't start", 'The echo divider dropped the signal below the ESP32-S3 logic threshold.', 'Removed the divider.'],
 						['Drift to one side', 'Two mismatched motor drivers on the same PWM.', 'Specified one two-channel Cytron MDD20A.'],
-						['Ultrasonic range error', 'Read 50.6 cm for a target at 80 cm.', 'Retesting with a new sensor.'],
 						['Boost wired backwards', 'Blew the 2 A fuse on the Jetson lead.', 'Rewired; replaced with a 3 A fuse.'],
-						['Power budget grew', 'Moving to a Jetson raised it from about 35 W to 43.7 W.', 'Final robot needs 22 Ah or more.'],
+						['Power budget grew', 'The Jetson, depth camera and 19 V boost raised it from 27.5 W to 46.9 W.', 'Timed discharge test on the 18 Ah battery first; 22 Ah if it falls short.'],
 					],
 				},
 			],
@@ -214,9 +232,10 @@ const busbot: Project = {
 				{
 					type: 'list',
 					items: [
-						'Rerun the straight-line test on the MDD20A.',
-						'Add a push-button emergency stop ahead of the converters.',
-						'Lay out the main circuit board in KiCad.',
+						'Connect LiDAR navigation to the motors.',
+						'Test the rear sensors and retest the 80 cm reading.',
+						'Measure braking distance with full racks.',
+						'Run a timed discharge test on the 18 Ah battery.',
 					],
 				},
 			],
