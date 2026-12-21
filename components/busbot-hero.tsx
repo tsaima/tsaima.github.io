@@ -231,8 +231,8 @@ export function BusbotHero() {
 			</svg>
 			<figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-sm text-muted-foreground">
 				<span aria-live="polite">{status[phase]}</span>
-				<Link href="/projects/busbot/" className="hover:text-foreground transition-colors">
-					BusBot project →
+				<Link href="/projects/busbot/" className="text-foreground underline decoration-primary/60 underline-offset-[3px] hover:decoration-primary hover:text-primary transition-colors">
+					Read about BusBot
 				</Link>
 			</figcaption>
 		</figure>

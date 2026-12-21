@@ -40,3 +40,6 @@ next-env.d.ts
 
 # full-size originals of site images, not part of the site
 /source-images/
+
+# Hallmark design-check working files
+/.hallmark/

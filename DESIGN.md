@@ -9,7 +9,7 @@ colors:
   graphite: "hsl(20 17% 10%)"
   slate: "hsl(20 12% 13%)"
   hairline: "hsl(20 12% 18%)"
-  field-edge: "hsl(20 10% 22%)"
+  field-edge: "hsl(20 8% 42%)"
   bone: "hsl(36 45% 91%)"
   ash: "hsl(30 14% 61%)"
   signal-red: "hsl(0 65% 58%)"

@@ -42,7 +42,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 					<h1 className="text-4xl md:text-5xl font-semibold tracking-[-0.025em] mb-5">{project.title}</h1>
 					<p className="text-lg md:text-xl leading-relaxed text-foreground/85 max-w-[60ch]">{project.lead}</p>
 					<p className="mt-4 text-sm text-muted-foreground">
-						{project.category} · {project.period}
+						{project.category}, {project.period}
 					</p>
 					<ul className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-sm text-muted-foreground">
 						{used.map((t) => (
@@ -66,7 +66,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 							</div>
 						))}
 					</dl>
-					{project.hero && <BlockView block={project.hero} counter={counter} />}
+					{project.hero && <BlockView block={project.hero} counter={counter} priority />}
 				</section>
 
 				{project.sections.map((section) => (

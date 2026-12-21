@@ -40,7 +40,7 @@ export default function Home() {
 					<p className="mt-5 text-base md:text-lg text-muted-foreground">
 						Electrical engineering, robotics concentration
 						<br />
-						Boston University · May 2027
+						Boston University, May 2027
 					</p>
 					<div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
 						<a
@@ -83,7 +83,7 @@ export default function Home() {
 						height={1000}
 						className="order-first md:order-none w-44 md:w-full h-auto aspect-[4/5] rounded-lg object-cover grayscale-[15%]"
 					/>
-					<p className="md:col-span-2 text-[15px] leading-relaxed text-foreground/75">
+					<p className="md:col-span-2 max-w-[70ch] text-[15px] leading-relaxed text-foreground/75">
 						<span className="font-semibold text-foreground">Coursework: </span>
 						{coursework.join(', ')}.
 					</p>
@@ -102,7 +102,7 @@ export default function Home() {
 										<span className="block text-[17px] font-medium">{e.title}</span>
 										<span className="block text-sm text-muted-foreground mt-0.5">
 											{e.company}
-											{e.location ? ` · ${e.location}` : ''}
+											{e.location ? `, ${e.location}` : ''}
 										</span>
 										<span className="block mt-2 text-[15px] leading-relaxed text-foreground/80 max-w-[62ch]">{e.headline}</span>
 										<ToolIcons tools={toolsNamed(e.tools)} className="mt-3 gap-3 text-foreground/75" />
@@ -119,7 +119,7 @@ export default function Home() {
 											<li key={d}>{d}</li>
 										))}
 									</ul>
-									<p className="mt-3 text-sm text-muted-foreground">{e.technologies.join(' · ')}</p>
+									<p className="mt-3 text-sm text-muted-foreground">{e.technologies.join(', ')}</p>
 								</div>
 							</details>
 						</li>
@@ -141,12 +141,12 @@ export default function Home() {
 												src={p.image}
 												alt=""
 												loading="lazy"
-												className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+												className="h-full w-full object-cover"
 											/>
 										)}
 										{used.length > 0 && (
-											<div className="absolute inset-x-0 bottom-0 bg-[hsl(var(--background)/0.88)] px-2 py-1.5 sm:px-3 sm:py-2 text-foreground/90">
-												<ToolIcons tools={used} className="gap-2 sm:gap-3" iconClassName="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+											<div className="absolute inset-x-0 bottom-0 bg-[hsl(var(--background)/0.88)] px-1.5 py-1 sm:px-3 sm:py-2 text-foreground/90">
+												<ToolIcons tools={used} className="gap-1.5 sm:gap-3" iconClassName="h-3 w-3 sm:h-4 sm:w-4" />
 											</div>
 										)}
 									</div>
@@ -156,8 +156,8 @@ export default function Home() {
 										</h3>
 										<p className="mt-1.5 sm:mt-2 text-[15px] sm:text-[17px] leading-relaxed text-foreground/80 max-w-[68ch]">{p.blurb ?? p.summary}</p>
 										<p className="mt-2 text-sm text-muted-foreground">
-											{p.category} · {projectDate(p.period)}
-											{p.status === 'In progress' && ' · in progress'}
+											{p.category}, {projectDate(p.period)}
+											{p.status === 'In progress' && ', in progress'}
 										</p>
 									</div>
 								</Link>

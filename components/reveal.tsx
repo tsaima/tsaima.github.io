@@ -11,11 +11,11 @@ export function Reveal({ children, className, as: Tag = 'div', id }: { children:
 		const el = ref.current;
 		if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
-		el.dataset.reveal = 'pending';
+		el.dataset.jsReveal = 'pending';
 		const io = new IntersectionObserver(
 			([entry]) => {
 				if (!entry.isIntersecting) return;
-				el.dataset.reveal = 'in';
+				el.dataset.jsReveal = 'in';
 				io.disconnect();
 			},
 			{ rootMargin: '0px 0px -10% 0px' },

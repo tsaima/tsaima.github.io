@@ -8,14 +8,15 @@ import { RichText } from './rich-text';
 // Figures and tables are numbered in order down the page, like a report.
 export type Counter = { fig: number; tab: number };
 
-function FigureView({ figure, n }: { figure: Figure; n: number }) {
+function FigureView({ figure, n, priority }: { figure: Figure; n: number; priority?: boolean }) {
 	return (
 		<figure className="space-y-2">
 			<a href={figure.src} target="_blank" rel="noreferrer" title="Open full size">
 				<img
 					src={figure.src}
 					alt={figure.alt}
-					loading="lazy"
+					loading={priority ? 'eager' : 'lazy'}
+					fetchPriority={priority ? 'high' : undefined}
 					className="w-full rounded-lg border bg-white/5 object-contain max-h-[520px]"
 				/>
 			</a>
@@ -32,7 +33,7 @@ function cellClass(value: string) {
 	return '';
 }
 
-export function BlockView({ block, counter }: { block: Block; counter: Counter }) {
+export function BlockView({ block, counter, priority }: { block: Block; counter: Counter; priority?: boolean }) {
 	switch (block.type) {
 		case 'p':
 			return <p className="text-muted-foreground leading-relaxed"><RichText text={block.text} /></p>;
@@ -74,7 +75,7 @@ export function BlockView({ block, counter }: { block: Block; counter: Counter }
 				</Button>
 			);
 		case 'figure':
-			return <FigureView figure={block.figure} n={++counter.fig} />;
+			return <FigureView figure={block.figure} n={++counter.fig} priority={priority} />;
 		case 'figures':
 			return (
 				<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -87,7 +88,7 @@ export function BlockView({ block, counter }: { block: Block; counter: Counter }
 			const n = ++counter.fig;
 			return (
 				<figure className="space-y-2">
-					<video controls preload="metadata" src={block.src} aria-label={block.label} className="w-full max-h-[75vh] rounded-lg border bg-black" />
+					<video controls preload="metadata" src={block.src} poster={block.poster} aria-label={block.label} className="w-full max-h-[75vh] rounded-lg border bg-black" />
 					<figcaption className="text-sm text-muted-foreground">
 						<span className="font-semibold text-foreground">Figure {n}.</span> {block.caption}
 					</figcaption>

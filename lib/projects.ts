@@ -13,7 +13,7 @@ export type Block =
 	| { type: 'button'; label: string; href: string }
 	| { type: 'figure'; figure: Figure }
 	| { type: 'figures'; figures: Figure[] }
-	| { type: 'video'; src: string; label: string; caption: string }
+	| { type: 'video'; src: string; poster?: string; label: string; caption: string }
 	| {
 			type: 'table';
 			caption?: string;
@@ -100,6 +100,7 @@ const busbot: Project = {
 				{
 					type: 'video',
 					src: '/videos/BusBot_Promo.mp4',
+					poster: '/videos/BusBot_Promo_Poster.jpg',
 					label: 'BusBot team promo video: a diner scans a QR code, BusBot drives to the table, the diner loads the dish rack, and a button sends it back to the kitchen',
 					caption: 'Team promo video, December 2026: scan a QR code, load the dish rack, send it back to the kitchen.',
 				},
@@ -117,7 +118,7 @@ const busbot: Project = {
 				{
 					type: 'figures',
 					figures: [
-						{ src: '/images/BusBot_Navigation.jpg', alt: 'The BusBot base on a lab bench next to the Jetson Orin Nano and SICK LiDAR, with a monitor showing the LiDAR scan in ROS 2', caption: 'Jetson and LiDAR running from the robot battery, through a 12 → 19 V boost I tuned.' },
+						{ src: '/images/BusBot_Navigation.jpg', alt: 'The BusBot base on a lab bench next to the Jetson Orin Nano and SICK LiDAR, with a monitor showing the LiDAR scan in ROS 2', caption: 'Jetson and LiDAR running from the robot battery, through a 12 → 19 V boost I tuned.' },
 						{ src: '/images/BusBot_RearView.jpg', alt: 'Rear of the BusBot base with labels for the 20 A fuse, the 2 A inline fuses, the test QR code, motor 1 and wheel 1', caption: 'Rear: 20 A main fuse, inline fuses for the Jetson and LiDAR.' },
 					],
 				},
@@ -514,7 +515,7 @@ const whackAMole: Project = {
 		['Skills used', 'Verilog, clock division, seven-segment multiplexing, Xilinx Vivado'],
 		['Rules', 'A new mole every 2 seconds, up to 10 points per mole, one switch at a time'],
 	],
-	hero: { type: 'video', src: '/videos/WhackAMole.mp4', label: 'Video of the Whack-a-Mole game running on the FPGA board', caption: 'The game running on the board.' },
+	hero: { type: 'video', src: '/videos/WhackAMole.mp4', poster: '/videos/WhackAMole_Poster.jpg', label: 'Video of the Whack-a-Mole game running on the FPGA board', caption: 'The game running on the board.' },
 	sections: [
 		{
 			title: 'What I wrote',
@@ -564,7 +565,7 @@ const tetris: Project = {
 		['Skills used', 'Java, Android Studio, Android activities, C++ through the Java Native Interface'],
 		['Features', 'Collision detection, row clearing, saved high score, sound'],
 	],
-	hero: { type: 'video', src: '/videos/Tetris.mp4', label: 'Video of Tetris gameplay on Android', caption: 'Gameplay.' },
+	hero: { type: 'video', src: '/videos/Tetris.mp4', poster: '/videos/Tetris_Poster.jpg', label: 'Video of Tetris gameplay on Android', caption: 'Gameplay.' },
 	sections: [
 		{
 			title: 'What I wrote',
@@ -669,7 +670,7 @@ const meetingTimer: Project = {
 						},
 					],
 					right: [
-						{ type: 'video', src: '/videos/MeetingTimer_Demo.mp4', label: 'Video demo of the meeting timer', caption: 'Demo.' },
+						{ type: 'video', src: '/videos/MeetingTimer_Demo.mp4', poster: '/videos/MeetingTimer_Demo_Poster.jpg', label: 'Video demo of the meeting timer', caption: 'Demo.' },
 					],
 				},
 			],

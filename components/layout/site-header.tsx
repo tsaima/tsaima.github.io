@@ -31,14 +31,14 @@ export function SiteHeader() {
 	return (
 		<header className="sticky top-0 z-40 bg-background border-b">
 			<div className="mx-auto max-w-[1080px] px-5 md:px-8 flex flex-wrap items-center gap-x-8 gap-y-1 py-3 md:py-0 md:h-16">
-				<Link href="/" className="text-[15px] font-semibold uppercase tracking-[0.14em] text-foreground hover:text-primary transition-colors">
+				<Link href="/" className="wordmark text-[15px] font-semibold uppercase tracking-[0.14em] text-foreground hover:text-primary transition-colors">
 					{siteConfig.name}
 				</Link>
 				<a
 					href={siteConfig.resume}
 					target="_blank"
 					rel="noreferrer"
-					className="md:order-last ml-auto rounded-md border border-primary/70 px-3.5 py-1.5 text-sm font-medium text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+					className="relative before:absolute before:-inset-x-1 before:-inset-y-1.5 before:content-[''] md:order-last ml-auto rounded-md border border-primary/70 px-3.5 py-1.5 text-sm font-medium text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
 				>
 					Resume
 				</a>
@@ -48,7 +48,7 @@ export function SiteHeader() {
 							key={n.id}
 							href={`/#${n.id}`}
 							aria-current={active === n.id ? 'location' : undefined}
-							className={`px-2 py-2 text-sm transition-colors ${
+							className={`px-1 sm:px-2 py-2.5 md:py-2 text-[13px] sm:text-sm transition-colors ${
 								active === n.id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
 							}`}
 						>

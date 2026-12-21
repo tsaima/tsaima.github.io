@@ -1,3 +1,10 @@
+/* Hallmark · checked: 2026-12-20 · genre: editorial (inferred: a personal engineering portfolio)
+ * floor: 0 FAIL · fixed: 11 gates (11, 25, 26b, 28a, 28b, 34, 39a, 40, 62, 63, 67) + 4 finish-review defects · structural: printed (44c, 58, 77, 79)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 39b · header Resume and Copy email, 30px drawn with a before: hit area to 44px · DESIGN.md sets button-outline and button-quiet at this padding for the portfolio header */
+/* Hallmark · waive 82 · the BusBot hero QR code, 97 modules · the marks are the code a diner would scan to call BusBot, not a count of anything */
+/* Hallmark · dismissed 78 · section heads at 1.75rem are the DESIGN.md title token the owner locked for this portfolio */
+/* Hallmark · dismissed 59 · the 56px project gap is the DESIGN.md project-gap token for these write-ups */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -31,7 +38,7 @@
 		--destructive-foreground: 0 0% 98%;
 
 		--border: 20 12% 18%;
-		--input: 20 10% 22%;
+		--input: 20 8% 42%;
 		--ring: 30 68% 65%;
 
 		/* Used by project-page tables and demos for "my work" highlights */
@@ -59,6 +66,10 @@
 		font-feature-settings: 'ss01' on;
 	}
 
+	html, body {
+		overflow-x: clip;
+	}
+
 	html {
 		color-scheme: dark;
 		scroll-behavior: smooth;
@@ -73,6 +84,10 @@
 	::selection {
 		background: hsl(var(--primary) / 0.35);
 		color: hsl(var(--foreground));
+	}
+
+	a:active, button:not(:disabled):active, summary:active {
+		filter: brightness(0.85);
 	}
 
 	:focus-visible {
@@ -106,15 +121,15 @@
 	}
 }
 
-/* Scroll reveal: set by components/reveal.tsx only on content that starts below the fold. */
-[data-reveal] {
+/* Scroll reveal: the attribute is set by components/reveal.tsx only, on content that starts below the fold. */
+[data-js-reveal] {
 	transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
-[data-reveal='pending'] {
+[data-js-reveal='pending'] {
 	opacity: 0;
 	transform: translateY(14px);
 }
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
-	[data-reveal] { transition: none; opacity: 1; transform: none; }
+	[data-js-reveal] { transition: none; opacity: 1; transform: none; }
 }
