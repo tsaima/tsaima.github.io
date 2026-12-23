@@ -15,45 +15,44 @@ colors:
   signal-red: "hsl(0 65% 58%)"
 typography:
   display:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "4.5rem"
     fontWeight: 600
     lineHeight: 0.95
     letterSpacing: "-0.03em"
-    fontFeature: "'ss01' on"
   headline:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "3rem"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "1.75rem"
     fontWeight: 600
     letterSpacing: "-0.025em"
   lede:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "1.75rem"
     fontWeight: 400
     lineHeight: 1.375
   body:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.625
   body-sm:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.625
   label:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.25
   wordmark:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "15px"
     fontWeight: 600
     letterSpacing: "0.14em"
@@ -119,14 +118,14 @@ components:
 <!-- impeccable:design-map -->
 Name: Maxwell Tsai, Engineering Portfolio
 Colors: primary: copper hsl(30 68% 65%); secondary: pcb hsl(24 30% 38%); neutral: ink hsl(15 11% 7%); error: signal-red hsl(0 65% 58%); primary: copper-ink hsl(15 30% 9%) (+6 more in the sidecar)
-Fonts: Schibsted Grotesk (display, headline, title, lede, body, body-sm, label, wordmark)
+Fonts: Spectral (display, headline, title, lede, body, body-sm, label, wordmark)
 Spacing: gutter-sm 20px, gutter 32px, heading-gap 32px, row 20px, project-gap 56px, section-sm 80px, section 96px, container 1080px
 Radius: sm 4px, md 6px, lg 8px
 North Star: "The Bench Log"
 Rules:
 - The Single Copper Rule. Copper marks what the reader can act on (links, hover, focus, caret, the Resume and Send actions) and, on project pages, measured results.
 - The Alpha-Before-New-Colour Rule. Quieter text is Bone at reduced alpha, not a new grey.
-- The One Family Rule. Every role is Schibsted Grotesk.
+- The One Family Rule. Every role is Spectral.
 - The Wordmark-Only Capitals Rule. Spaced capitals belong to the header name.
 - The Flat Bench Rule. Surfaces are flat at rest and on hover.
 Don't:
@@ -139,7 +138,7 @@ Don't:
 Do:
 - Do keep copper to actions, hover, focus and measured results (The Single Copper Rule).
 - Do separate sections and list rows with 1px Hairline rules, and keep the home page free of enclosing cards.
-- Do set every role in Schibsted Grotesk, using weight 600 and negative tracking for headings.
+- Do set every role in Spectral, using weight 600 and negative tracking for headings.
 - Do step text down with Bone at 85%, 75-80% and Ash, rather than adding greys.
 - Do show a project with its real photograph, one line and its tool icons; give a new tool its simple-icons mark, or an authored single-path glyph on the 24px grid when it has none.
 - Do number figures and tables in order down a project page, captions in Ash with a semibold Bone "Figure n." or "Table n.".

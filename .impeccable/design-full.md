@@ -15,45 +15,44 @@ colors:
   signal-red: "hsl(0 65% 58%)"
 typography:
   display:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "4.5rem"
     fontWeight: 600
     lineHeight: 0.95
     letterSpacing: "-0.03em"
-    fontFeature: "'ss01' on"
   headline:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "3rem"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "1.75rem"
     fontWeight: 600
     letterSpacing: "-0.025em"
   lede:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "1.75rem"
     fontWeight: 400
     lineHeight: 1.375
   body:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.625
   body-sm:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.625
   label:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.25
   wordmark:
-    fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "15px"
     fontWeight: 600
     letterSpacing: "0.14em"
@@ -122,13 +121,13 @@ components:
 
 A single dark page read top to bottom like a well-kept lab notebook: name and intent first, then short ruled rows of experience, then each build shown as its own photograph with one line beneath it. The ground is a warm near-black, the text BusBot's cream, and there is exactly one colour with a job: BusBot's amber, which appears where the reader can click, focus or act. Everything else is type, hairline rules and the builds' own photos.
 
-Density is low and the column is narrow. Hierarchy comes from size and weight inside one grotesk family, not from boxes, colour fields or ornament. The home page has no cards, no stat bands, no illustration and no 3D; structure is carried by 1px rules between sections and between rows. Project pages carry the same voice into report form, numbering figures and tables down the page and reserving bordered panels for data.
+Density is low and the column is narrow. Hierarchy comes from size and weight inside one serif family, not from boxes, colour fields or ornament. The home page has no cards, no stat bands, no illustration and no 3D; structure is carried by 1px rules between sections and between rows. Project pages carry the same voice into report form, numbering figures and tables down the page and reserving bordered panels for data.
 
-Motion is small and optional: content below the fold fades up once, a thumbnail photo eases in by 3% on hover, and all of it switches off under reduced motion.
+Motion is small and optional: content below the fold fades up once, a thumbnail photo eases in by 3% on hover, the camera corners around the hero QR code blink until it is hovered, focused or clicked, and all of it switches off under reduced motion.
 
 **Key Characteristics:**
 - Warm near-black ground with warm bone text; one copper accent for action and measured results.
-- One family (Schibsted Grotesk), hierarchy by size, weight 600 and tight tracking.
+- One family (Spectral), hierarchy by size, weight 600 and tight tracking.
 - Hairline rules, not cards, separate sections and rows.
 - Build photographs are the only imagery; tools appear as monochrome single-path icons in the text colour.
 - A narrow 1080px column, generous vertical rhythm, left-aligned throughout.
@@ -161,10 +160,10 @@ BusBot's palette: a warm near-black ground, the robot's cream for text and its a
 
 ## Typography
 
-**Display Font:** Schibsted Grotesk (with -apple-system, Segoe UI, Helvetica, Arial)
-**Body Font:** Schibsted Grotesk, with stylistic set 1 (`ss01`) on globally
+**Display Font:** Spectral (with Georgia, Times New Roman)
+**Body Font:** Spectral
 
-**Character:** One sturdy, slightly technical grotesk does everything. Large sizes tighten their tracking and drop their leading; small sizes stay at normal tracking and lean on Ash for hierarchy.
+**Character:** One light, bookish serif does everything. Large sizes tighten their tracking and drop their leading; small sizes stay at normal tracking and lean on Ash for hierarchy.
 
 ### Hierarchy
 - **Display** (600, 3rem mobile to 4.5rem desktop, 0.95, -0.03em): the name on the home page, once.
@@ -177,7 +176,7 @@ BusBot's palette: a warm near-black ground, the robot's cream for text and its a
 - **Wordmark** (600, 15px, uppercase, 0.14em tracking): the name in the header, nowhere else.
 
 ### Named Rules
-**The One Family Rule.** Every role is Schibsted Grotesk. Hierarchy comes from size steps, weight 600 and tracking, never from a second display face.
+**The One Family Rule.** Every role is Spectral. Hierarchy comes from size steps, weight 600 and tracking, never from a second display face.
 
 **The Wordmark-Only Capitals Rule.** Spaced capitals belong to the header name. Section labels, metadata and buttons stay in sentence case.
 
@@ -238,7 +237,7 @@ Tables, code, equations and the interactive demo sit in bordered panels (hairlin
 ### Do:
 - **Do** keep copper to actions, hover, focus and measured results (The Single Copper Rule).
 - **Do** separate sections and list rows with 1px Hairline rules, and keep the home page free of enclosing cards.
-- **Do** set every role in Schibsted Grotesk, using weight 600 and negative tracking for headings.
+- **Do** set every role in Spectral, using weight 600 and negative tracking for headings.
 - **Do** step text down with Bone at 85%, 75-80% and Ash, rather than adding greys.
 - **Do** show a project with its real photograph, one line and its tool icons; give a new tool its simple-icons mark, or an authored single-path glyph on the 24px grid when it has none.
 - **Do** number figures and tables in order down a project page, captions in Ash with a semibold Bone "Figure n." or "Table n.".

@@ -17,7 +17,7 @@ const AT_TABLE = 158; // robot x when parked beside the table
 const STATION = 300; // robot x when parked at its dish station, idle
 
 const status: Record<Phase, string> = {
-	idle: 'Scan the QR code to call BusBot.',
+	idle: 'Click the QR code to call BusBot.',
 	flash: 'Request sent.',
 	arriving: 'BusBot is on its way.',
 	loading: 'Collecting the dishes.',
@@ -172,8 +172,10 @@ export function BusbotHero() {
 							run();
 						}
 					}}
-					className="group/qr cursor-pointer outline-none"
+					className={`qr-target outline-none ${phase === 'idle' ? 'cursor-pointer' : 'cursor-default'}`}
 				>
+					{/* Invisible target, so the corners and the gap around the card are clickable too */}
+					<rect x={146} y={116} width={60} height={72} fill="transparent" />
 					<rect x={158} y={126} width={36} height={52} rx={3} fill="#f6efe4" />
 					<g transform="translate(161 129)">
 						<Finder x={0} y={0} m={1.43} />
@@ -186,19 +188,12 @@ export function BusbotHero() {
 					<text x={176} y={172} textAnchor="middle" fontSize={6.5} fill="#2b1d17" style={{ fontFamily: 'inherit' }}>
 						SCAN
 					</text>
-					{/* Camera framing corners on hover or keyboard focus */}
-					<g
-						className="opacity-0 transition-opacity duration-150 group-hover/qr:opacity-100 group-focus-visible/qr:opacity-100"
-						stroke="hsl(var(--primary))"
-						strokeWidth={2}
-						fill="none"
-						strokeLinecap="round"
-					>
-						<path d="M150 128 v-8 h8 M202 128 v-8 h-8 M150 176 v8 h8 M202 176 v8 h-8" />
-					</g>
-					{/* Idle hint: a soft pulse around the card */}
+					{/* Camera corners and scan line, shown only while the code can be clicked (styles in globals.css) */}
 					{phase === 'idle' && (
-						<rect x={154} y={122} width={44} height={60} rx={5} fill="none" stroke="hsl(var(--primary) / 0.6)" strokeWidth={1.5} className="motion-safe:animate-pulse" />
+						<g stroke="hsl(var(--primary))" fill="none" strokeLinecap="round" style={{ pointerEvents: 'none' }}>
+							<path className="qr-frame" d="M150 128 v-8 h8 M202 128 v-8 h-8 M150 176 v8 h8 M202 176 v8 h-8" />
+							<line className="qr-scan" x1={160} y1={129} x2={192} y2={129} strokeWidth={2.5} />
+						</g>
 					)}
 					{/* Camera flash */}
 					<rect
